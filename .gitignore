@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Archivos temporales de documentos, capturas y edición de vídeo
+/tmp/

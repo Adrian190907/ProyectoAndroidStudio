@@ -4,12 +4,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class MascotasViewModel : ViewModel() {
     var uiState by mutableStateOf(MascotasUiState())
         private set
 
-    init { uiState = uiState.copy(mascotas = MascotasRepository.getMascotas()) }
+    init {
+        uiState = uiState.copy(
+            mascotas = MascotasRepository.getMascotas(),
+            usuarioActual = MascotasRepository.obtenerUsuarioActual()
+        )
+    }
 
     fun aniadirMascota() { uiState = uiState.copy(mostrarFormulario = true) }
 
@@ -69,5 +75,106 @@ class MascotasViewModel : ViewModel() {
         val mascota = uiState.mascotaParaEliminar ?: return
         MascotasRepository.deleteMascota(mascota.id)
         uiState = uiState.copy(mascotas = MascotasRepository.getMascotas(), mascotaParaEliminar = null)
+    }
+
+    fun iniciarSesion(email: String, clave: String) {
+        if (uiState.cargando) return
+
+        if (email.isBlank() || clave.isBlank()) {
+            uiState = uiState.copy(errorAuth = "Completa el correo y la contraseña.", mensajeAuth = null)
+            return
+        }
+
+        uiState = uiState.copy(cargando = true, errorAuth = null, mensajeAuth = null)
+
+        MascotasRepository.iniciarSesion(email.trim(), clave).addOnCompleteListener {
+            inicio ->
+                if (inicio.isSuccessful)
+                    uiState = uiState.copy(usuarioActual = MascotasRepository.obtenerUsuarioActual(), cargando = false, errorAuth = null)
+                else
+                    uiState = uiState.copy(cargando = false, errorAuth = "No se ha podido iniciar sesión. Comprueba los datos y la conexión.")
+
+            }
+    }
+
+    fun registrar(email: String, clave: String, repetirClave: String) {
+        if (uiState.cargando) return
+
+        val correo = email.trim()
+
+        val error = when {
+            correo.isBlank() || clave.isBlank() || repetirClave.isBlank() -> "Completa todos los campos"
+
+            !correo.contains("@") -> "Introduce un correo válido"
+
+            clave.length < 6 -> "La contraseña debe tener al menos 6 caracteres"
+
+            clave != repetirClave -> "Las contraseñas no coinciden"
+
+            else -> null
+        }
+
+        if (error != null) {
+            uiState = uiState.copy(errorAuth = error, mensajeAuth = null)
+            return
+        }
+
+        uiState = uiState.copy(cargando = true, errorAuth = null, mensajeAuth = null
+        )
+
+        MascotasRepository.registrar(correo, clave).addOnCompleteListener {
+            registro ->
+                if (registro.isSuccessful)
+                    uiState = uiState.copy(usuarioActual = MascotasRepository.obtenerUsuarioActual(), cargando = false)
+                else
+                    uiState = uiState.copy(
+                        cargando = false,
+                        errorAuth =
+                            if (registro.exception is FirebaseAuthUserCollisionException)
+                                "Ese correo ya está registrado. Inicia sesión o recupera tu contraseña."
+                            else
+                                "No se ha podido crear la cuenta. Comprueba los datos y la conexión."
+                    )
+            }
+    }
+
+    fun recuperarClave(email: String) {
+        if (uiState.cargando) return
+
+        val correo = email.trim()
+
+        if (correo.isBlank() || !correo.contains("@")) {
+            uiState = uiState.copy(errorAuth = "Introduce un correo válido.", mensajeAuth = null)
+            return
+        }
+
+        uiState = uiState.copy(cargando = true, errorAuth = null, mensajeAuth = null)
+
+        MascotasRepository.recuperarClave(correo).addOnCompleteListener {
+            resultado ->
+                if (resultado.isSuccessful)
+                    uiState = uiState.copy(cargando = false, mensajeAuth = "Recibiras un enlace para cambiar la contraseña")
+                else
+                    uiState = uiState.copy(cargando = false, errorAuth = "No se ha podido enviar la solicitud")
+            }
+    }
+
+    fun cerrarSesion() {
+        if (uiState.cargando) return
+
+        MascotasRepository.cerrarSesion()
+
+        uiState = uiState.copy(
+            usuarioActual = null,
+            errorAuth = null,
+            mensajeAuth = null,
+            mostrarFormulario = false,
+            mascotaParaEditar = null,
+            mascotaParaEliminar = null
+        )
+    }
+
+    fun limpiarMensajesAuth() {
+        uiState = uiState.copy(errorAuth = null, mensajeAuth = null)
     }
 }

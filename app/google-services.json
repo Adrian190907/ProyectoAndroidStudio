@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "993282381641",
+    "project_id": "amikp-a0cc4",
+    "storage_bucket": "amikp-a0cc4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:993282381641:android:879860dab3a685c8632c98",
+        "android_client_info": {
+          "package_name": "com.example.proyectoandroidstudio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5brsxzBEsYn4ajxXixodIgp3Cr3Y1AqE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

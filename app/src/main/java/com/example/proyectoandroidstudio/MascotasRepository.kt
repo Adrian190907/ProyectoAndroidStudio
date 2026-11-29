@@ -1,6 +1,9 @@
 package com.example.proyectoandroidstudio
 
+import com.google.firebase.auth.FirebaseAuth
 object MascotasRepository {
+
+    private val auth = FirebaseAuth.getInstance()
     private val listaMascotas = mutableListOf(
         Mascotas(
             nombre = "Luna",
@@ -60,9 +63,7 @@ object MascotasRepository {
 
     fun getMascotaById(id: String): Mascotas? = listaMascotas.find { it.id == id }
 
-    fun addMascota(mascota: Mascotas) {
-        listaMascotas.add(mascota)
-    }
+    fun addMascota(mascota: Mascotas) = listaMascotas.add(mascota)
 
     fun updateMascota(mascota: Mascotas) {
         val index = listaMascotas.indexOfFirst { it.id == mascota.id }
@@ -70,7 +71,16 @@ object MascotasRepository {
             listaMascotas[index] = mascota
     }
 
-    fun deleteMascota(id: String) {
-        listaMascotas.removeAll { it.id == id }
-    }
+    fun deleteMascota(id: String) = listaMascotas.removeAll { it.id == id }
+
+    fun registrar(email: String, clave: String) = auth.createUserWithEmailAndPassword(email, clave)
+
+    fun iniciarSesion(email: String, clave: String) = auth.signInWithEmailAndPassword(email, clave)
+
+    fun recuperarClave(email: String) = auth.sendPasswordResetEmail(email)
+
+    fun obtenerUsuarioActual() = auth.currentUser
+
+    fun cerrarSesion() = auth.signOut()
+
 }

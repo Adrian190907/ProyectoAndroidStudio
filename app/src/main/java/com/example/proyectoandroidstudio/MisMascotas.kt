@@ -25,7 +25,8 @@ import com.example.proyectoandroidstudio.ui.theme.*
 fun PantallaMisMascotas(
     mascotas: List<Mascotas>,
     onMascota: (Mascotas) -> Unit,
-    onAniadirMascota: () -> Unit = {}
+    onAniadirMascota: () -> Unit = {},
+    onCerrarSesion: () -> Unit = {}
 ) {
     Scaffold(
         containerColor = FondoAmiko,
@@ -59,8 +60,13 @@ fun PantallaMisMascotas(
                     text = "Mis mascotas",
                     color = TextoAmiko,
                     fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
                 )
+
+                TextButton(onClick = onCerrarSesion) {
+                    Text("Cerrar sesión", color = VerdeAmiko)
+                }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
