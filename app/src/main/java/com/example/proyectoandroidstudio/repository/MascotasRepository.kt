@@ -1,6 +1,5 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.repository
 
-import com.google.firebase.auth.FirebaseAuth
 object MascotasRepository {
     private val listaMascotas = mutableListOf(
         Mascotas(

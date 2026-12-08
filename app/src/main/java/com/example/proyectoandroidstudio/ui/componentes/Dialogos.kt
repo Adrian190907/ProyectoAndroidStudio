@@ -1,4 +1,4 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.componentes
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.proyectoandroidstudio.repository.Mascotas
 import com.example.proyectoandroidstudio.ui.theme.FondoAmiko
 import com.example.proyectoandroidstudio.ui.theme.TextoAmiko
 

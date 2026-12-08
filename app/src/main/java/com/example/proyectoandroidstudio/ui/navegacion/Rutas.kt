@@ -1,6 +1,7 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.navegacion
 
 object Rutas {
+    const val INICIO = "inicio"
     const val MIS_MASCOTAS = "mis_mascotas"
     const val DETALLE = "detalle/{idMascota}"
     const val AUTH = "auth"

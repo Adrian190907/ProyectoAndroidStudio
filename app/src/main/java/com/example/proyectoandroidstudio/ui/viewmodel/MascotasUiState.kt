@@ -1,5 +1,6 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.viewmodel
 
+import com.example.proyectoandroidstudio.repository.Mascotas
 import com.google.firebase.auth.FirebaseUser
 
 data class MascotasUiState(

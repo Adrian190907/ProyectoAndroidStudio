@@ -1,4 +1,4 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.pantallas
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -7,9 +7,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.*
@@ -21,28 +18,34 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proyectoandroidstudio.R
+import com.example.proyectoandroidstudio.repository.Mascotas
 import com.example.proyectoandroidstudio.ui.theme.*
 
 @Composable
 fun DetalleMascota(
     mascotas: List<Mascotas>,
     idMascota: String,
-    onVolver: () -> Unit,
-    onEditar: () -> Unit = {},
-    onEliminar: () -> Unit = {}
+    onVolver: () -> Unit
 ) {
     val mascota = mascotas.find { it.id == idMascota }
 
-    Scaffold(containerColor = FondoAmiko) { innerPadding ->
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(FondoAmiko)
+    ) {
         if (mascota == null) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding)
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text("No se ha encontrado la mascota.", color = TextoAmiko)
+                Text(
+                    "No se ha encontrado la mascota.",
+                    color = TextoAmiko
+                )
 
                 TextButton(onClick = onVolver) {
                     Text("Volver a la lista", color = VerdeAmiko)
@@ -52,48 +55,10 @@ fun DetalleMascota(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
                     .padding(bottom = 24.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(onClick = onVolver) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            "Volver",
-                            tint = VerdeAmiko
-                        )
-                    }
-
-                    Text(
-                        text = "Mi mascota",
-                        modifier = Modifier.weight(1f),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = TextoAmiko
-                    )
-
-                    IconButton(onClick = onEditar) {
-                        Icon(
-                            Icons.Default.Edit,
-                            "Editar mascota",
-                            tint = VerdeAmiko
-                        )
-                    }
-
-                    IconButton(onClick = onEliminar) {
-                        Icon(
-                            Icons.Default.Delete,
-                            "Eliminar mascota",
-                            tint = CoralAmiko
-                        )
-                    }
-                }
-
                 Spacer(Modifier.height(12.dp))
 
                 Box(
@@ -152,7 +117,10 @@ fun DetalleMascota(
                         modifier = Modifier
                             .clip(RoundedCornerShape(20.dp))
                             .background(VerdeSuaveAmiko)
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                            .padding(
+                                horizontal = 10.dp,
+                                vertical = 6.dp
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -219,12 +187,14 @@ fun DetalleMascota(
                             fontSize = 10.sp,
                             color = TextoSecundarioAmiko
                         )
+
                         Text(
                             mascota.veterinario,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextoAmiko
                         )
+
                         Text(
                             mascota.clinica,
                             fontSize = 12.sp,
@@ -268,7 +238,6 @@ fun DetalleMascota(
                         containerColor = FondoTarjetaAmiko
                     )
                 ) {
-
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -290,8 +259,7 @@ fun DetalleMascota(
                             modifier = Modifier.size(24.dp)
                         )
 
-                        Column(
-                        ) {
+                        Column {
                             Text(
                                 text = mascota.clinica,
                                 fontSize = 16.sp,

@@ -1,19 +1,15 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.pantallas
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -24,9 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proyectoandroidstudio.R
 import com.example.proyectoandroidstudio.ui.theme.BordeFotoAmiko
 import com.example.proyectoandroidstudio.ui.theme.CoralAmiko
 import com.example.proyectoandroidstudio.ui.theme.FondoAmiko
@@ -35,7 +31,6 @@ import com.example.proyectoandroidstudio.ui.theme.TextoAmiko
 import com.example.proyectoandroidstudio.ui.theme.TextoSecundarioAmiko
 import com.example.proyectoandroidstudio.ui.theme.VerdeAmiko
 import com.example.proyectoandroidstudio.ui.theme.VerdeSuaveAmiko
-import com.example.proyectoandroidstudio.ui.theme.colores
 
 @Composable
 fun PantallaLogin(

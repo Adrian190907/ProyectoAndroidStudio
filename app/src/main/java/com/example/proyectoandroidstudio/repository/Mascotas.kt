@@ -1,7 +1,9 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.repository
+
+import java.util.UUID
 
 data class Mascotas(
-    val id: String = java.util.UUID.randomUUID().toString(),
+    val id: String = UUID.randomUUID().toString(),
     val nombre: String,
     val especie: String,
     val raza: String,

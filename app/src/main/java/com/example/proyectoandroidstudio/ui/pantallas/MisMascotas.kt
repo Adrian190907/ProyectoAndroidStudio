@@ -1,4 +1,4 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.pantallas
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,8 +8,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,82 +17,49 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proyectoandroidstudio.R
+import com.example.proyectoandroidstudio.repository.Mascotas
 import com.example.proyectoandroidstudio.ui.theme.*
 
 @Composable
 fun PantallaMisMascotas(
     mascotas: List<Mascotas>,
-    onMascota: (Mascotas) -> Unit,
-    onAniadirMascota: () -> Unit = {},
-    onCerrarSesion: () -> Unit = {}
+    onMascota: (Mascotas) -> Unit
 ) {
-    Scaffold(
-        containerColor = FondoAmiko,
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAniadirMascota,
-                containerColor = VerdeAmiko,
-                contentColor = FondoTarjetaAmiko
-            ) {
-                Icon(Icons.Default.Add, "Añadir mascota")
-            }
-        }
-    ) { innerPadding ->
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(FondoAmiko)
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { }) {
-                    Icon(
-                        Icons.Default.Menu,
-                        contentDescription = "Abrir menú",
-                        tint = VerdeAmiko
-                    )
-                }
+            Text(
+                text = "Tu pequeña familia.",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextoAmiko
+            )
 
-                Text(
-                    text = "Mis mascotas",
-                    color = TextoAmiko,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f)
-                )
-
-                TextButton(onClick = onCerrarSesion) {
-                    Text("Cerrar sesión", color = VerdeAmiko)
-                }
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "Tu pequeña familia.",
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextoAmiko
-                )
-
-                Text(
-                    text = when (mascotas.size) {
-                        0 -> "Todavía no tienes mascotas."
-                        1 -> "1 compañero, todo un mundo de cariño."
-                        else -> "${mascotas.size} compañeros, todo un mundo de cariño."
-                    },
-                    color = TextoSecundarioAmiko
-                )
-            }
-
-            ListaMascotas(
-                mascotas = mascotas,
-                onMascota = onMascota,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
+            Text(
+                text = when (mascotas.size) {
+                    0 -> "Todavía no tienes mascotas."
+                    1 -> "1 compañero, todo un mundo de cariño."
+                    else -> "${mascotas.size} compañeros, todo un mundo de cariño."
+                },
+                color = TextoSecundarioAmiko
             )
         }
+
+        ListaMascotas(
+            mascotas = mascotas,
+            onMascota = onMascota,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        )
     }
 }
 

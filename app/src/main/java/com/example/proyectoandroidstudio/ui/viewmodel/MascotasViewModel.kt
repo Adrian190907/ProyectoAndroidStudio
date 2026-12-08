@@ -1,10 +1,14 @@
-package com.example.proyectoandroidstudio
+package com.example.proyectoandroidstudio.ui.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.example.proyectoandroidstudio.repository.AuthRepository
+import com.example.proyectoandroidstudio.repository.Mascotas
+import com.example.proyectoandroidstudio.repository.MascotasRepository
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import java.util.UUID
 
 class MascotasViewModel : ViewModel() {
     var uiState by mutableStateOf(MascotasUiState())
@@ -39,7 +43,7 @@ class MascotasViewModel : ViewModel() {
     ) {
         val editar = uiState.mascotaParaEditar
         val mascota = Mascotas(
-            id = editar?.id ?: java.util.UUID.randomUUID().toString(),
+            id = editar?.id ?: UUID.randomUUID().toString(),
             nombre = nombre,
             especie = especie,
             raza = raza,
