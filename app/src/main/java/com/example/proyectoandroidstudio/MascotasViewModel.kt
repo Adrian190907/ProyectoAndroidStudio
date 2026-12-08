@@ -13,7 +13,7 @@ class MascotasViewModel : ViewModel() {
     init {
         uiState = uiState.copy(
             mascotas = MascotasRepository.getMascotas(),
-            usuarioActual = MascotasRepository.obtenerUsuarioActual()
+            usuarioActual = AuthRepository.obtenerUsuarioActual()
         )
     }
 
@@ -87,10 +87,10 @@ class MascotasViewModel : ViewModel() {
 
         uiState = uiState.copy(cargando = true, errorAuth = null, mensajeAuth = null)
 
-        MascotasRepository.iniciarSesion(email.trim(), clave).addOnCompleteListener {
+        AuthRepository.iniciarSesion(email.trim(), clave).addOnCompleteListener {
             inicio ->
                 if (inicio.isSuccessful)
-                    uiState = uiState.copy(usuarioActual = MascotasRepository.obtenerUsuarioActual(), cargando = false, errorAuth = null)
+                    uiState = uiState.copy(usuarioActual = AuthRepository.obtenerUsuarioActual(), cargando = false, errorAuth = null)
                 else
                     uiState = uiState.copy(cargando = false, errorAuth = "No se ha podido iniciar sesión. Comprueba los datos y la conexión.")
 
@@ -122,10 +122,10 @@ class MascotasViewModel : ViewModel() {
         uiState = uiState.copy(cargando = true, errorAuth = null, mensajeAuth = null
         )
 
-        MascotasRepository.registrar(correo, clave).addOnCompleteListener {
+        AuthRepository.registrar(correo, clave).addOnCompleteListener {
             registro ->
                 if (registro.isSuccessful)
-                    uiState = uiState.copy(usuarioActual = MascotasRepository.obtenerUsuarioActual(), cargando = false)
+                    uiState = uiState.copy(usuarioActual = AuthRepository.obtenerUsuarioActual(), cargando = false)
                 else
                     uiState = uiState.copy(
                         cargando = false,
@@ -150,7 +150,7 @@ class MascotasViewModel : ViewModel() {
 
         uiState = uiState.copy(cargando = true, errorAuth = null, mensajeAuth = null)
 
-        MascotasRepository.recuperarClave(correo).addOnCompleteListener {
+        AuthRepository.recuperarClave(correo).addOnCompleteListener {
             resultado ->
                 if (resultado.isSuccessful)
                     uiState = uiState.copy(cargando = false, mensajeAuth = "Recibiras un enlace para cambiar la contraseña")
@@ -162,7 +162,7 @@ class MascotasViewModel : ViewModel() {
     fun cerrarSesion() {
         if (uiState.cargando) return
 
-        MascotasRepository.cerrarSesion()
+        AuthRepository.cerrarSesion()
 
         uiState = uiState.copy(
             usuarioActual = null,
